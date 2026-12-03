@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#090909">
+<title>SHOHJAHON AI STUDIO</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#090909;color:#f5f1e8;font-family:Arial,sans-serif}
+header{padding:26px 20px 18px;border-bottom:1px solid #3b301c}
+.logo{color:#d8b15a;font-size:12px;letter-spacing:4px;font-weight:bold}
+h1{font-size:27px;margin:10px 0 5px}.sub{color:#aaa;font-size:13px}
+main{padding:20px;max-width:620px;margin:auto}.hero{border:1px solid #5b4723;border-radius:18px;padding:20px;background:linear-gradient(145deg,#19150d,#0c0c0c)}
+.hero b{color:#e4bd67}.hero p{color:#c4bdaF;line-height:1.5;font-size:14px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:16px}
+.card{background:#151515;border:1px solid #302719;border-radius:15px;padding:16px;min-height:130px}
+.symbol{font-size:25px}.card h3{margin:10px 0 6px;color:#e4bd67}.card p{margin:0;color:#aaa;font-size:12px;line-height:1.4}
+label{display:block;margin:22px 0 8px;color:#d9bd7d;font-size:13px}
+textarea,input{width:100%;background:#171717;color:white;border:1px solid #4a3b22;border-radius:12px;padding:13px;font-size:14px}
+textarea{min-height:90px;resize:vertical}
+button{width:100%;margin-top:12px;background:#d8b15a;color:#17120a;border:0;border-radius:12px;padding:14px;font-weight:bold;font-size:14px}
+.note{color:#888;font-size:11px;line-height:1.5;margin-top:16px}
+#status{margin-top:12px;color:#e5c77e;font-size:13px;line-height:1.5}
+footer{text-align:center;color:#665b45;font-size:11px;padding:26px}
+</style></head>
+<body>
+<header><div class="logo">SHOHJAHON</div><h1>AI STUDIO</h1><div class="sub">Твоя творческая AI-студия</div></header>
+<main>
+<section class="hero"><b>Добро пожаловать</b><p>Создавай идеи для видео и изображений. Это первая Android-версия студии. Подключение собственной модели будет добавлено после настройки вычислительного движка.</p></section>
+<div class="grid">
+<div class="card"><div class="symbol">🎬</div><h3>AI Video</h3><p>Подготовка запросов для генерации видео</p></div>
+<div class="card"><div class="symbol">🖼️</div><h3>AI Image</h3><p>Подготовка запросов для генерации изображений</p></div>
+<div class="card"><div class="symbol">📁</div><h3>Мои проекты</h3><p>Раздел для будущей истории проектов</p></div>
+<div class="card"><div class="symbol">⚙️</div><h3>Мой AI-движок</h3><p>Место для подключения собственного сервера модели</p></div>
+</div>
+<label for="prompt">Опиши, что хочешь создать</label>
+<textarea id="prompt" placeholder="Например: кинематографичный ролик спортивного автомобиля на ночной дороге..."></textarea>
+<button onclick="prepare()">Подготовить запрос</button>
+<div id="status" role="status"></div>
+<p class="note">Важно: сейчас приложение является рабочей оболочкой интерфейса. Генерация видео/изображений ещё не подключена. Для собственного движка нужен сервер с GPU или совместимая модель, запускаемая непосредственно на телефоне.</p>
+</main>
+<footer>SHOHJAHON AI STUDIO · VERSION 1.0</footer>
+<script>
+function prepare(){
+ const p=document.getElementById('prompt').value.trim();
+ document.getElementById('status').textContent=p
+ ? 'Запрос сохранён в текущем сеансе. Собственный AI-движок пока не подключён.'
+ : 'Сначала напиши описание того, что хочешь создать.';
+}
+</script></body></html>
