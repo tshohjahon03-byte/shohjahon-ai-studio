@@ -1,0 +1,32 @@
+
+name: Unpack Android Project
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  unpack:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Download repository
+        uses: actions/checkout@v4
+
+      - name: Unpack Android project
+        run: |
+          unzip -q SHOHJAHON_AI_STUDIO_ANDROID_SOURCE.zip -d /tmp/project
+          cp -R /tmp/project/SHOHJAHON_AI_STUDIO_ANDROID_SOURCE/app .
+          cp /tmp/project/SHOHJAHON_AI_STUDIO_ANDROID_SOURCE/settings.gradle.kts .
+          cp /tmp/project/SHOHJAHON_AI_STUDIO_ANDROID_SOURCE/build.gradle.kts .
+          cp /tmp/project/SHOHJAHON_AI_STUDIO_ANDROID_SOURCE/gradle.properties .
+
+      - name: Save files to GitHub
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add app settings.gradle.kts build.gradle.kts gradle.properties
+          git commit -m "Add Android project files"
+          git push
+          
